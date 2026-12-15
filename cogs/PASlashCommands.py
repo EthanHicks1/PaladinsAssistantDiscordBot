@@ -9,6 +9,8 @@ import requests
 
 class PASlashCommands(commands.Cog):
     """Paladins Assistant Hybrid/Slash Commands"""
+    PRIVACY_POLICY_URL = "https://github.com/EthanHicks1/PaladinsAssistantDiscordBot/blob/main/PRIVACY.md"
+
     def __init__(self, bot):
         self.bot = bot
 
@@ -19,7 +21,8 @@ class PASlashCommands(commands.Cog):
 
         embed = Embed(
             title='PaladinsAssistant Privacy Policy',
-            description=main_message,
+            url=self.PRIVACY_POLICY_URL,
+            description=main_message + '\n\nThe full policy is here: ' + self.PRIVACY_POLICY_URL,
             colour=colour.Color.blurple()
         )
 
@@ -27,8 +30,9 @@ class PASlashCommands(commands.Cog):
                       'submit a report, all that\'s logged is the message contents of the command that was run. ' \
                       'For example if you ran the command ">>match player_name" and an error occurred and you ' \
                       'submitted a report. Only ">>match player_name" is put in the error log file. ' \
-                      'This info is completely anonymous and can\'t be tracked back to the user and is used to help ' \
-                      'track down issues caused by some accounts/paladins data having unusual info.'
+                      'Your Discord id is not added to the report, but the command text itself (like a player ' \
+                      'name) is included. It is used to help track down issues caused by some accounts/paladins ' \
+                      'data having unusual info.'
 
         embed.add_field(name='Does PaladinsAssistant ever store any of my message content?',
                         value='```fix\n' + msg_content + '```',
@@ -62,6 +66,16 @@ class PASlashCommands(commands.Cog):
                       'exists and remove the stored info for the server.'
 
         embed.add_field(name='What info does the >>set_gm_lb store?',
+                        value='```fix\n' + msg_content + '```',
+                        inline=False)
+
+        # --------------------------------------------------------------------------------------------------------------
+
+        msg_content = 'The bot logs the name, id, and time of each server it is added to or removed from. Nothing ' \
+                      'is logged about individual members joining or leaving. To have a server removed from ' \
+                      'this log, ask in the support server: https://discord.gg/njT6zDE'
+
+        embed.add_field(name='What other info does the bot keep?',
                         value='```fix\n' + msg_content + '```',
                         inline=False)
 
